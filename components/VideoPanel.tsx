@@ -18,17 +18,6 @@ export default function VideoPanel() {
       {/* Зеленая рамка */}
       <div className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-emerald-400/20" />
 
-      {/* LIVE */}
-      <div className="absolute left-6 top-6 flex items-center gap-3 rounded-full border border-emerald-500/30 bg-black/60 px-5 py-3 backdrop-blur-md">
-
-        <div className="h-3 w-3 rounded-full bg-red-500 animate-pulse"></div>
-
-        <span className="font-bold tracking-[4px] text-white">
-          LIVE
-        </span>
-
-      </div>
-
       {/* Логотип поверх видео */}
       <div className="absolute bottom-8 right-8 rounded-2xl bg-black/40 px-5 py-3 backdrop-blur-md border border-white/10">
 
