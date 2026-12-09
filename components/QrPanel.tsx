@@ -2,51 +2,54 @@ import Image from "next/image";
 
 export default function QrPanel() {
   return (
-    <div className="mt-6 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-8">
+    <section className="mt-10">
+      <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-8">
 
-      <div className="flex items-center justify-between">
+        <h2 className="text-5xl font-bold text-white text-center">
+          Оставьте отзыв ❤️
+        </h2>
 
-        <div>
+        <p className="text-center text-zinc-400 text-xl mt-4">
+          Отсканируйте QR-код и поделитесь впечатлениями.
+        </p>
 
-          <p className="text-4xl font-bold">
-            Оставьте отзыв
-          </p>
+        <div className="flex justify-center mt-10">
+          <Image
+            src="/images/qr-review.png"
+            alt="Hudson Review QR"
+            width={500}
+            height={800}
+            className="rounded-3xl shadow-2xl"
+            priority
+          />
+        </div>
 
-          <p className="text-zinc-400 text-lg mt-2">
-            Отсканируйте QR-код и напишите нам пару слов.
-          </p>
+        <div className="grid grid-cols-3 gap-6 mt-10 text-center">
 
-          <div className="mt-6 space-y-2">
-
-            <p className="text-green-400 font-semibold">
-              ✓ Через Telegram
+          <div>
+            <p className="text-4xl">📱</p>
+            <p className="text-white font-semibold mt-2">
+              Сканируйте QR
             </p>
+          </div>
 
-            <p className="text-green-400 font-semibold">
-              ✓ Меньше 30 секунд
+          <div>
+            <p className="text-4xl">⭐</p>
+            <p className="text-white font-semibold mt-2">
+              Оставьте отзыв
             </p>
+          </div>
 
-            <p className="text-green-400 font-semibold">
-              ✓ Отзыв сразу появится на экране
+          <div>
+            <p className="text-4xl">❤️</p>
+            <p className="text-white font-semibold mt-2">
+              Помогите нам стать лучше
             </p>
-
           </div>
 
         </div>
 
-        <div className="rounded-3xl bg-white p-5 shadow-2xl">
-
-          <Image
-            src="/images/qr.png"
-            alt="QR"
-            width={220}
-            height={220}
-          />
-
-        </div>
-
       </div>
-
-    </div>
+    </section>
   );
 }
