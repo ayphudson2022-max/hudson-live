@@ -1,7 +1,6 @@
 import Header from "@/components/Header";
 import VideoPanel from "@/components/VideoPanel";
 import Reviews from "@/components/Reviews";
-import StatusBar from "@/components/StatusBar";
 import QrPanel from "@/components/QrPanel";
 export default function Home() {
   return (
@@ -15,7 +14,7 @@ export default function Home() {
       <div className="relative z-10 p-8">
 
         <Header />
-        <StatusBar />
+
 
         <div className="mt-8 grid grid-cols-3 gap-6">
 
