@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import {
   collection,
   onSnapshot,
@@ -41,39 +42,73 @@ export default function Reviews() {
   }, []);
 
   return (
-    <section className="w-full py-10">
-      <h2 className="text-4xl font-bold text-white mb-8 text-center">
+    <section className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-6 h-full">
+
+      <h2 className="text-4xl font-bold text-center mb-6">
         ⭐ Отзывы гостей
       </h2>
 
-      <div className="space-y-5">
+      <div className="space-y-4">
+
         {reviews.length === 0 ? (
           <p className="text-center text-gray-400">
             Пока нет отзывов
           </p>
         ) : (
-          reviews.map((review) => (
+          reviews.slice(0, 4).map((review) => (
             <div
               key={review.id}
-              className="rounded-2xl border border-white/10 bg-black/40 p-6"
+              className="rounded-2xl bg-black/40 border border-white/10 p-4"
             >
-              <div className="flex justify-between mb-3">
-                <h3 className="text-xl font-bold text-white">
+              <div className="flex justify-between items-center mb-2">
+
+                <h3 className="text-2xl font-bold">
                   {review.name}
                 </h3>
 
-                <span className="text-yellow-400 text-xl">
+                <span className="text-yellow-400 text-2xl">
                   {review.stars}
                 </span>
+
               </div>
 
-              <p className="text-gray-200">
+              <p className="text-lg text-gray-200">
                 {review.review}
               </p>
+
             </div>
           ))
         )}
+
       </div>
+
+      {/* QR */}
+
+      <div className="mt-8 border-t border-white/10 pt-6">
+
+        <h3 className="text-3xl font-bold text-center">
+          ❤️ Оставьте отзыв
+        </h3>
+
+        <p className="text-center text-gray-400 mt-2 mb-5">
+          Отсканируйте QR и получите подарок
+        </p>
+
+        <div className="flex justify-center">
+
+          <Image
+            src="/images/qr-review.jpg"
+            alt="QR"
+            width={260}
+            height={260}
+            className="rounded-3xl shadow-2xl"
+            priority
+          />
+
+        </div>
+
+      </div>
+
     </section>
   );
 }
