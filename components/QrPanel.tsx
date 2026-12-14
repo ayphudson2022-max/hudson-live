@@ -2,51 +2,26 @@ import Image from "next/image";
 
 export default function QrPanel() {
   return (
-    <section className="mt-10">
-      <div className="mx-auto w-fit rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-6">
+    <section className="mt-5">
+      <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-4">
 
-        <h2 className="text-5xl font-bold text-white text-center">
-          Оставьте отзыв ❤️
+        <h2 className="text-2xl font-bold text-center text-white">
+          ❤️ Оставьте отзыв
         </h2>
 
-        <p className="text-center text-zinc-400 text-xl mt-4">
-          Отсканируйте QR-код и поделитесь впечатлениями.
+        <p className="text-center text-zinc-400 text-xs mt-1">
+          Отсканируйте QR и получите подарок
         </p>
 
-        <div className="flex justify-center mt-10">
+        <div className="flex justify-center mt-4">
           <Image
-            src="/images/qr-review.jpg"
-            alt="Hudson Review QR"
-            width={700}
-            height={700}
-            className="rounded-3xl shadow-2xl"
+            src="/images/qr-review.png"
+            alt="QR"
+            width={170}
+            height={170}
             priority
+            className="rounded-2xl shadow-xl border border-white/10"
           />
-        </div>
-
-        <div className="grid grid-cols-3 gap-6 mt-10 text-center">
-
-          <div>
-            <p className="text-4xl">📱</p>
-            <p className="text-white font-semibold mt-2">
-              Сканируйте QR
-            </p>
-          </div>
-
-          <div>
-            <p className="text-4xl">⭐</p>
-            <p className="text-white font-semibold mt-2">
-              Оставьте отзыв
-            </p>
-          </div>
-
-          <div>
-            <p className="text-4xl">❤️</p>
-            <p className="text-white font-semibold mt-2">
-              Помогите нам стать лучше
-            </p>
-          </div>
-
         </div>
 
       </div>

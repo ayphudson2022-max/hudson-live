@@ -52,15 +52,19 @@ body::before {
   }
 }
 @keyframes scrollReviews {
-  from {
-    transform: translateY(0);
+  0% {
+    transform: translateY(0%);
   }
 
-  to {
+  100% {
     transform: translateY(-50%);
   }
 }
 
-.reviews-scroll {
-  animation: scrollReviews 25s linear infinite;
+.animate-scroll {
+  animation: scrollReviews 20s linear infinite;
+}
+
+.animate-scroll:hover {
+  animation-play-state: paused;
 }
