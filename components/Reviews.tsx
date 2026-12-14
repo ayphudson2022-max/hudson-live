@@ -102,7 +102,7 @@ export default function Reviews() {
       <div className="flex justify-center mt-4">
 
         <Image
-          src="/images/qr-review.jpg"
+          src="/images/qr-review.png"
           alt="QR"
           width={180}
           height={180}
