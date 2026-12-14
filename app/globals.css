@@ -51,3 +51,16 @@ body::before {
     opacity: 1;
   }
 }
+@keyframes scrollReviews {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.reviews-scroll {
+  animation: scrollReviews 25s linear infinite;
+}

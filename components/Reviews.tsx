@@ -41,6 +41,8 @@ export default function Reviews() {
     return () => unsubscribe();
   }, []);
 
+  const list = [...reviews, ...reviews];
+
   return (
     <section className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-6 h-full">
 
@@ -48,43 +50,45 @@ export default function Reviews() {
         ⭐ Отзывы гостей
       </h2>
 
-      <div className="space-y-4">
+      <div className="h-[450px] overflow-hidden">
 
-        {reviews.length === 0 ? (
-          <p className="text-center text-gray-400">
-            Пока нет отзывов
-          </p>
-        ) : (
-          reviews.slice(0, 4).map((review) => (
-            <div
-              key={review.id}
-              className="rounded-2xl bg-black/40 border border-white/10 p-4"
-            >
-              <div className="flex justify-between items-center mb-2">
+        <div className="reviews-scroll space-y-4">
 
-                <h3 className="text-2xl font-bold">
-                  {review.name}
-                </h3>
+          {list.length === 0 ? (
+            <p className="text-center text-gray-400">
+              Пока нет отзывов
+            </p>
+          ) : (
+            list.map((review, index) => (
+              <div
+                key={`${review.id}-${index}`}
+                className="rounded-2xl bg-black/40 border border-white/10 p-4"
+              >
+                <div className="flex justify-between items-center mb-2">
 
-                <span className="text-yellow-400 text-2xl">
-                  {review.stars}
-                </span>
+                  <h3 className="text-2xl font-bold text-white">
+                    {review.name}
+                  </h3>
+
+                  <span className="text-yellow-400 text-2xl">
+                    {review.stars}
+                  </span>
+
+                </div>
+
+                <p className="text-lg text-gray-200">
+                  {review.review}
+                </p>
 
               </div>
+            ))
+          )}
 
-              <p className="text-lg text-gray-200">
-                {review.review}
-              </p>
-
-            </div>
-          ))
-        )}
+        </div>
 
       </div>
 
-      {/* QR */}
-
-      <div className="mt-8 border-t border-white/10 pt-6">
+      <div className="mt-6 border-t border-white/10 pt-6">
 
         <h3 className="text-3xl font-bold text-center">
           ❤️ Оставьте отзыв
@@ -99,8 +103,8 @@ export default function Reviews() {
           <Image
             src="/images/qr-review.jpg"
             alt="QR"
-            width={260}
-            height={260}
+            width={240}
+            height={240}
             className="rounded-3xl shadow-2xl"
             priority
           />
